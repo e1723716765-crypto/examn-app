@@ -1,25 +1,16 @@
-import React, { useEffect } from "react";
-import { StatusBar } from "expo-status-bar";
-import { initDatabase } from "./src/database/database";
-import StackNavigator from "./src/navigation/StackNavigator";
+import React, { useEffect } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import AppNavigator from './app/navigation/AppNavigator';
+import { initDatabase } from './app/database/DB';
 
 export default function App() {
   useEffect(() => {
-    const setupDatabase = async () => {
-      try {
-        await initDatabase();
-      } catch (error) {
-        console.error("Database init failed:", error);
-      }
-    };
-
-    setupDatabase();
+    initDatabase().catch(err => console.error(err));
   }, []);
 
   return (
-    <>
-      <StatusBar style="light" />
-      <StackNavigator />
-    </>
+    <NavigationContainer>
+      <AppNavigator />
+    </NavigationContainer>
   );
 }
